@@ -1,0 +1,41 @@
+name: IV-Reports
+version: '1.0.0'
+main: ru.inkvortex.ivreports.IVReportsPlugin
+api-version: '1.16'
+author: InkVortexOff
+description: Жалобы на игроков, очередь модерации и статистика наказаний
+
+commands:
+  report:
+    description: Пожаловаться на игрока
+    usage: /report <ник> <причина>
+    aliases: [rep, жалоба]
+  reports:
+    description: Очередь жалоб для модераторов
+    usage: /reports [статус|игрок|help]
+    aliases: [repqueue, ivreports]
+  reportadmin:
+    description: Управление IV-Reports
+    usage: /reportadmin <reload|purge|stats>
+    aliases: [repadmin, ivreportsadmin]
+
+permissions:
+  ivreports.use:
+    description: Отправлять жалобы
+    default: true
+  ivreports.staff:
+    description: Просматривать очередь жалоб
+    default: op
+  ivreports.manage:
+    description: Рассматривать, отклонять и закрывать жалобы
+    default: op
+  ivreports.admin:
+    description: Полный доступ к управлению плагином
+    default: op
+    children:
+      ivreports.use: true
+      ivreports.staff: true
+      ivreports.manage: true
+  ivreports.bypass.cooldown:
+    description: Не ограничивать частоту жалоб
+    default: op

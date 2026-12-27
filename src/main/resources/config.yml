@@ -1,0 +1,48 @@
+settings:
+  storage: sqlite
+  cooldown-seconds: 60
+  max-reason-length: 200
+  min-reason-length: 4
+  self-report: false
+  max-reports-per-target: 3
+  auto-expire-days: 14
+  notify-staff-online: true
+  sound-on-new-report: true
+  command-log: true
+  max-reports-per-page: 8
+
+database:
+  file: reports.db
+
+messages:
+  prefix: '&8[&6IV-Reports&8]&r '
+  no-permission: '&cУ вас нет прав на это действие.'
+  player-only: '&cКоманда доступна только игрокам.'
+  unknown-player: '&cИгрок &e%target% &cне найден.'
+  self-report: '&cНельзя пожаловаться на самого себя.'
+  reason-short: '&cОпишите причину подробнее (минимум %min% симв.).'
+  reason-long: '&cПричина слишком длинная (максимум %max% симв.).'
+  cooldown: '&cПодождите &e%time% &cсек. перед следующей жалобой.'
+  target-limit: '&cНа игрока &e%target% &cуже открыто много жалоб. Попробуйте позже.'
+  report-sent: '&aЖалоба на &e%target% &aотправлена модераторам.'
+  report-broadcast: '&6Новая жалоба &f#%id &6от &e%reporter% &6на &e%target%&7: %reason%'
+  already-reviewed: '&cЖалоба &e#%id &cуже рассмотрена.'
+  report-not-found: '&cЖалоба &e#%id &cне найдена.'
+  report-approved: '&aЖалоба &e#%id &aодобрена.'
+  report-denied: '&cЖалоба &e#%id &cотклонена.'
+  reporter-notified: '&eМодератор рассмотрел вашу жалобу #%id: &f%status%'
+  queue-empty: '&7Жалоб с выбранным статусом нет.'
+  queue-header: '&6Жалобы &7(%status%) &8— &fстр. %page%/%pages%'
+  queue-entry: '&e#%id &7| &f%target% &7| &f%reporter% &7| &f%reason% &7| &f%created%'
+  stats-header: '&6Статистика жалоб:'
+  stats-line: '&7- &f%key%: &e%value%'
+  reloaded: '&aКонфигурация перезагружена.'
+  log-format: '&7[%id%] %reporter% -> %target% (%reason%)'
+  help:
+    - '&6IV-Reports — команды:'
+    - '&e/report <ник> <причина>&7 — пожаловаться на игрока'
+    - '&e/reports [новые|все|#id]&7 — очередь жалоб'
+    - '&e/reports approve <id> [коммент]&7 — одобрить жалобу'
+    - '&e/reports deny <id> [коммент]&7 — отклонить жалобу'
+    - '&e/reportadmin reload&7 — перезагрузить конфиг'
+    - '&e/reportadmin purge <days>&7 — удалить старые жалобы'
